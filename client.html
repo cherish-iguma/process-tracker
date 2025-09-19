@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Process Tracker - Role Based</title>
+  <style>
+   /* General Layout */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f9f9f9;
+  color: #333;
+  display: flex;
+}
+
+header {
+  background: #444;
+  color: #fff;
+  padding: 15px;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+/* Sidebar */
+nav {
+  width: 220px;
+  background: #e0e0e0;
+  height: 100vh;
+  padding-top: 20px;
+  position: fixed;
+  left: 0;
+  top: 0;
+}
+nav h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+}
+nav a {
+  display: block;
+  padding: 12px;
+  text-decoration: none;
+  color: #333;
+  border-bottom: 1px solid #ccc;
+  font-size: 0.95rem;
+}
+nav a:hover {
+  background: #d6d6d6;
+}
+
+/* Main Content */
+main {
+  margin-left: 240px;
+  padding: 20px;
+  width: 100%;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* CLIENT DASHBOARD */
+#client .card h3 {
+  margin-bottom: 15px;
+  color: #444;
+  font-size: 1.2rem;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 8px;
+}
+
+form input,
+form textarea,
+form select,
+form button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background: #fafafa;
+  font-size: 0.95rem;
+}
+form textarea {
+  resize: vertical;
+}
+form button {
+  background: #444;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+form button:hover {
+  background: #222;
+}
+
+/* Progress Bar */
+.progress-container {
+  width: 100%;
+  background: #e0e0e0;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+.progress {
+  height: 22px;
+  width: 50%;
+  background: linear-gradient(90deg, #444, #777);
+  color: white;
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 22px;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  nav {
+    width: 180px;
+  }
+  main {
+    margin-left: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+  nav {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+  main {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    font-size: 1.1rem;
+    padding: 12px;
+  }
+  .card {
+    padding: 15px;
+  }
+  form input,
+  form textarea,
+  form select,
+  form button {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+  #client .card h3 {
+    font-size: 1rem;
+  }
+}
+
+/* Hide other roles initially */
+.role-section {
+  display: none;
+}
+.active {
+  display: block;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <nav>
+    <h2>Roles</h2>
+    <a href="index.html">📊 Dashboard</a>
+    <a href="#" onclick="switchRole('admin')">👑 Admin</a>
+    <a href="#" onclick="switchRole('supervisor')">📋 Supervisor</a>
+    <a href="#" onclick="switchRole('handler')">⚙️ Handler</a>
+    <a href="#" onclick="switchRole('client')">🙋 Client</a>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <header>Organization Process Tracker</header>
+
+    <!-- CLIENT DASHBOARD (default visible) -->
+    <section id="client" class="role-section active">
+      <div class="card">
+        <h3>Submit Request</h3>
+        <form>
+          <input type="text" placeholder="Request Title" required>
+          <textarea placeholder="Request Description" rows="4"></textarea>
+          <select>
+            <option>Select Category</option>
+            <option>Finance</option>
+            <option>IT Support</option>
+            <option>HR</option>
+            <option>Other</option>
+          </select>
+          <input type="file">
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Track Request</h3>
+        <input type="text" placeholder="Enter Tracking ID">
+        <button>Track</button>
+        <div class="progress-container">
+          <div class="progress" id="progress-bar">50%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty placeholders for other roles -->
+    <section id="admin" class="role-section">
+      <div class="card"><h3>Admin Dashboard</h3><p>Manage system users & roles.</p></div>
+    </section>
+    <section id="supervisor" class="role-section">
+      <div class="card"><h3>Supervisor Dashboard</h3><p>Approve and track tasks.</p></div>
+    </section>
+    <section id="handler" class="role-section">
+      <div class="card"><h3>Handler Dashboard</h3><p>Process assigned requests.</p></div>
+    </section>
+
+  </main>
+
+  <script>
+    function switchRole(role) {
+      document.querySelectorAll(".role-section").forEach(section => {
+        section.classList.remove("active");
+      });
+      document.getElementById(role).classList.add("active");
+    }
+
+    const progressBar = document.getElementById("progress-bar");
+    function updateProgress(value) {
+      if (progressBar) {
+        progressBar.style.width = value + "%";
+        progressBar.textContent = value + "%";
+      }
+    }
+    setTimeout(() => updateProgress(75), 2000);
+  </script>
+</body>
+</html>

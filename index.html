@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Process Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Organization Process Tracker</h1>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <nav>
+    <a href="index.html">📊 Dashboard</a>
+    <a href="#submit">📝 Submit Request</a>
+    <a href="#track">🔍 Track Request</a>
+    <a href="#reports">📑 Reports</a>
+    <a href="profile.html">👤 Profile</a>
+    <a href="login.html">🚪 Logout</a>
+    <a href="admin.html" onclick="switchRole('admin')">👑 Admin</a>
+    <a href="supervisor.html" onclick="switchRole('supervisor')">📋 Supervisor</a>
+    <a href="handler.html" onclick="switchRole('handler')">⚙️ Handler</a>
+    <a href="client.html" onclick="switchRole('client')">🙋 Client</a>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="card">
+      <h2>Dashboard</h2>
+      <div class="stats">
+        <div class="stat-box">📌 Active: 25</div>
+        <div class="stat-box">✅ Completed: 120</div>
+        <div class="stat-box">⚠️ Delayed: 5</div>
+        <div class="stat-box">⏳ Avg Time: 2 days</div>
+      </div>
+    </section>
+
+    <!-- Submit Request -->
+    <section id="submit" class="card">
+      <h2>Submit New Request</h2>
+      <form>
+        <input type="text" placeholder="Request Title" required>
+        <textarea placeholder="Request Description" rows="4"></textarea>
+        <select>
+          <option>Select Category</option>
+          <option>Finance</option>
+          <option>IT Support</option>
+          <option>HR</option>
+          <option>Others</option>
+        </select>
+        <input type="file">
+        <button type="submit">Submit Request</button>
+      </form>
+    </section>
+
+    <!-- Track Request -->
+    <section id="track" class="card">
+      <h2>Track Request</h2>
+      <input type="text" placeholder="Enter Tracking ID">
+      <button>Track</button>
+      
+      <h3>Progress</h3>
+      <div class="progress-container">
+        <div class="progress" id="progress-bar">50%</div>
+      </div>
+    </section>
+
+    <!-- Reports -->
+    <section id="reports" class="card">
+      <h2>Reports</h2>
+      <p>Generate and view reports here (graphs, charts, exports).</p>
+    </section>
+  </main>
+
+  <script>
+    // Example JS for progress bar update
+    const progressBar = document.getElementById("progress-bar");
+
+    function updateProgress(value) {
+      progressBar.style.width = value + "%";
+      progressBar.textContent = value + "%";
+    }
+
+    // Simulate progress update
+    setTimeout(() => updateProgress(75), 2000);
+  </script>
+</body>
+</html>

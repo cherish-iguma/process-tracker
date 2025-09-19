@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Process Tracker - Role Based</title>
+  <style>
+    /* General Layout */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      display: flex;
+    }
+
+    header {
+      background: #444;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    /* Sidebar */
+    nav {
+      width: 220px;
+      background: #e0e0e0;
+      height: 100vh;
+      padding-top: 20px;
+      position: fixed;
+      left: 0;
+      top: 0;
+    }
+    nav h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    nav a {
+      display: block;
+      padding: 12px;
+      text-decoration: none;
+      color: #333;
+      border-bottom: 1px solid #ccc;
+      font-size: 0.95rem;
+    }
+    nav a:hover {
+      background: #d6d6d6;
+    }
+
+    /* Main Content */
+    main {
+      margin-left: 240px;
+      padding: 20px;
+      width: 100%;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    /* Dashboard Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+    }
+    .stat-box {
+      background: #f1f1f1;
+      padding: 20px;
+      text-align: center;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px dashed #aaa;
+    }
+
+    /* Forms */
+    form input, form textarea, form select, form button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #aaa;
+      border-radius: 4px;
+      background: #fafafa;
+    }
+    form button {
+      background: #444;
+      color: white;
+      cursor: pointer;
+    }
+    form button:hover {
+      background: #222;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      width: 100%;
+      background: #e0e0e0;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress {
+      height: 20px;
+      width: 50%;
+      background: #444;
+      color: white;
+      text-align: center;
+      font-size: 0.8rem;
+      line-height: 20px;
+    }
+
+    /* Hide other roles initially */
+    .role-section {
+      display: none;
+    }
+    .active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <nav>
+    <h2>Roles</h2>
+    <a href="#" onclick="switchRole('admin')">👑 Admin</a>
+    <a href="#" onclick="switchRole('supervisor')">📋 Supervisor</a>
+    <a href="#" onclick="switchRole('handler')">⚙️ Handler</a>
+    <a href="#" onclick="switchRole('client')">🙋 Client</a>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <header>Organization Process Tracker</header>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="admin" class="role-section active">
+      <div class="card">
+        <h3>Admin Dashboard</h3>
+        <div class="stats">
+          <div class="stat-box">All Requests: 500</div>
+          <div class="stat-box">Completed: 400</div>
+          <div class="stat-box">Pending: 80</div>
+          <div class="stat-box">Users: 120</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>User Management</h3>
+        <p>Add/Edit/Remove users, assign roles, track logins.</p>
+      </div>
+      <div class="card">
+        <h3>Reports</h3>
+        <p>Generate reports (CSV, PDF, charts).</p>
+      </div>
+    </section>
+
+    <!-- SUPERVISOR DASHBOARD -->
+    <section id="supervisor" class="role-section">
+      <div class="card">
+        <h3>Supervisor Dashboard</h3>
+        <div class="stats">
+          <div class="stat-box">Requests in Dept: 100</div>
+          <div class="stat-box">Completed: 70</div>
+          <div class="stat-box">In Progress: 20</div>
+          <div class="stat-box">Delayed: 10</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Team Monitoring</h3>
+        <p>Approve/forward tasks, track team performance.</p>
+      </div>
+    </section>
+
+    <!-- HANDLER DASHBOARD -->
+    <section id="handler" class="role-section">
+      <div class="card">
+        <h3>Handler Dashboard</h3>
+        <div class="stats">
+          <div class="stat-box">My Tasks: 15</div>
+          <div class="stat-box">Completed: 8</div>
+          <div class="stat-box">Pending: 7</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Task List</h3>
+        <ul>
+          <li>Request #101 – In Progress</li>
+          <li>Request #102 – Pending</li>
+          <li>Request #103 – Completed</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CLIENT DASHBOARD -->
+    <section id="client" class="role-section">
+      <div class="card">
+        <h3>Submit Request</h3>
+        <form>
+          <input type="text" placeholder="Request Title" required>
+          <textarea placeholder="Request Description" rows="4"></textarea>
+          <select>
+            <option>Select Category</option>
+            <option>Finance</option>
+            <option>IT Support</option>
+            <option>HR</option>
+            <option>Other</option>
+          </select>
+          <input type="file">
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Track Request</h3>
+        <input type="text" placeholder="Enter Tracking ID">
+        <button>Track</button>
+        <div class="progress-container">
+          <div class="progress" id="progress-bar">50%</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Role switching logic
+    function switchRole(role) {
+      document.querySelectorAll(".role-section").forEach(section => {
+        section.classList.remove("active");
+      });
+      document.getElementById(role).classList.add("active");
+    }
+
+    // Simulate progress bar update
+    const progressBar = document.getElementById("progress-bar");
+    function updateProgress(value) {
+      progressBar.style.width = value + "%";
+      progressBar.textContent = value + "%";
+    }
+    setTimeout(() => updateProgress(75), 2000);
+  </script>
+</body>
+</html>
